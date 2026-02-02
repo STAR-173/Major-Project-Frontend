@@ -24,24 +24,24 @@ export default function AutonomyToggle({ currentMode, onChange }: AutonomyToggle
             <div className="grid grid-cols-3 gap-2 bg-background p-1 rounded-lg border border-border">
                 {modes.map((mode) => {
                     const isActive = currentMode === mode.id;
+                    const gradientClass = mode.id === 'AUTO'
+                        ? 'bg-gradient-to-br from-purple-700 to-blue-700'
+                        : mode.id === 'ADVICE'
+                            ? 'bg-gradient-to-br from-amber-600 to-orange-700'
+                            : 'bg-gradient-to-br from-blue-600 to-blue-800';
+
                     return (
                         <button
                             key={mode.id}
                             onClick={() => onChange(mode.id)}
                             className={`
-                relative py-2 px-3 rounded-md text-sm font-medium transition-all duration-200
-                ${isActive ? "text-white shadow-lg" : "text-text-muted hover:text-text"}
-              `}
+                                py-2 px-3 rounded-md text-sm font-medium transition-all duration-200
+                                ${isActive
+                                    ? `text-white shadow-lg ${gradientClass}`
+                                    : "text-text-muted hover:text-text hover:bg-border/50"}
+                            `}
                         >
-                            {isActive && (
-                                <div className={`
-                   absolute inset-0 rounded-md bg-gradient-to-br opacity-100 -z-10
-                   ${mode.id === 'AUTO' ? 'from-purple-600 to-blue-600' :
-                                        mode.id === 'ADVICE' ? 'from-amber-500 to-orange-600' :
-                                            'from-slate-700 to-slate-600'}
-                `} />
-                            )}
-                            <span className="block mb-0.5">{mode.label}</span>
+                            {mode.label}
                         </button>
                     );
                 })}

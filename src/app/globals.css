@@ -133,20 +133,20 @@
     --status-info-border: #BFDBFE;
     --status-info-icon: #3B82F6;
 
-    /* Terminal/Code Viewer Colors */
-    --terminal-bg: #1E293B;
-    --terminal-bg-header: #0F172A;
-    --terminal-border: #334155;
-    --terminal-text: #E2E8F0;
+    /* Terminal/Code Viewer Colors (Light Mode - softer dark for contrast) */
+    --terminal-bg: #F1F5F9;
+    --terminal-bg-header: #E2E8F0;
+    --terminal-border: #CBD5E1;
+    --terminal-text: #1E293B;
     --terminal-text-muted: #64748B;
-    --terminal-accent: #10B981;
-    --terminal-keyword: #818CF8;
-    --terminal-string: #34D399;
-    --terminal-number: #FB923C;
-    --terminal-boolean: #F87171;
-    --terminal-bracket: #60A5FA;
-    --terminal-warn: #FBBF24;
-    --terminal-debug: #60A5FA;
+    --terminal-accent: #059669;
+    --terminal-keyword: #6366F1;
+    --terminal-string: #059669;
+    --terminal-number: #EA580C;
+    --terminal-boolean: #DC2626;
+    --terminal-bracket: #2563EB;
+    --terminal-warn: #CA8A04;
+    --terminal-debug: #2563EB;
   }
 
   /* Status Colors (Dark Mode) */
