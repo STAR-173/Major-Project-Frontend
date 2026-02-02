@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAppStore, Ticket } from "@/state/store";
 import { MockService } from "@/lib/api";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import LiveStats from "@/components/Admin/LiveStats";
 import ActiveTicketTable from "@/components/Admin/ActiveTicketTable";
 import AutonomyToggle from "@/components/Admin/AutonomyToggle";
 import ResetSystem from "@/components/Admin/ResetSystem";
+import TicketDetailModal from "@/components/Admin/TicketDetailModal";
 
 export default function AdminDashboard() {
     const {
@@ -16,6 +17,9 @@ export default function AdminDashboard() {
         activeTickets, setActiveTickets,
         systemMode, setSystemMode
     } = useAppStore();
+
+    // Local state for modal
+    const [viewTicketId, setViewTicketId] = useState<string | null>(null);
 
     const POLL_INTERVAL = 2000;
 
@@ -57,9 +61,7 @@ export default function AdminDashboard() {
     };
 
     const handleViewTicket = (id: string) => {
-        // In real app, open modal or navigate
-        console.log("View ticket", id);
-        toast.info(`Viewing logs for ${id}`);
+        setViewTicketId(id);
     };
 
     return (
@@ -96,6 +98,10 @@ export default function AdminDashboard() {
                     </div>
                 </div>
             </div>
+            <TicketDetailModal
+                ticketId={viewTicketId}
+                onClose={() => setViewTicketId(null)}
+            />
         </div>
     );
 }

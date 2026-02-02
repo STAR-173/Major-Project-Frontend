@@ -154,5 +154,54 @@ export const MockService = {
         await delay(2000); // Simulate upload time
         console.log("[Mock] Uploading SOP", formData);
         return { success: true };
+    },
+
+    // Ticket Detail & Admin Actions
+    fetchTicketLogs: async (id: string) => {
+        await delay(800);
+        return {
+            data: [
+                { timestamp: "10:00:01", level: "INFO", message: `Processing Ticket ${id} intake...` },
+                { timestamp: "10:00:02", level: "DEBUG", message: "NLP Confidence: 0.98" },
+                { timestamp: "10:00:05", level: "WARN", message: "PII Detected: [EMAIL_MASKED]" },
+                { timestamp: "10:00:08", level: "INFO", message: "Routing to Tier 2 Network Queue" },
+            ]
+        };
+    },
+
+    fetchRawPayload: async (id: string) => {
+        await delay(600);
+        return {
+            data: {
+                metadata: {
+                    id: id,
+                    source: "user_portal",
+                    version: "v2.1"
+                },
+                payload: {
+                    user_ref: "u-1234",
+                    intent: "connectivity_issue",
+                    sentiment: "negative",
+                    raw_text: "My internet is completely down since morning."
+                },
+                diagnostics: {
+                    latency: "N/A",
+                    packet_loss: "100%",
+                    last_hop: "192.168.1.1"
+                }
+            }
+        };
+    },
+
+    escalateTicket: async (id: string) => {
+        await delay(2000);
+        console.log(`[Mock] Escalating ${id}`);
+        return { success: true };
+    },
+
+    triggerRollback: async (id: string) => {
+        await delay(2500);
+        console.log(`[Mock] Rolling back ${id}`);
+        return { success: true };
     }
 };

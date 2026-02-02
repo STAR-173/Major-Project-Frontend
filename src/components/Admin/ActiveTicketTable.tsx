@@ -53,7 +53,7 @@ export default function ActiveTicketTable({ tickets, onView }: ActiveTicketTable
                                     </td>
                                     <td className="p-4">
                                         <span className={`${ticket.priority === 'High' ? 'text-red-400' :
-                                                ticket.priority === 'Medium' ? 'text-amber-400' : 'text-gray-400'
+                                            ticket.priority === 'Medium' ? 'text-amber-400' : 'text-gray-400'
                                             }`}>
                                             {ticket.priority}
                                         </span>
@@ -61,7 +61,7 @@ export default function ActiveTicketTable({ tickets, onView }: ActiveTicketTable
                                     <td className="p-4 text-right">
                                         <button
                                             onClick={() => onView(ticket.id)}
-                                            className="p-2 hover:bg-gray-700 rounded-lg text-gray-400 hover:text-white transition-colors"
+                                            className="p-2 hover:bg-blue-500/10 text-gray-400 hover:text-blue-400 rounded-lg transition-colors"
                                         >
                                             <Eye className="w-4 h-4" />
                                         </button>
