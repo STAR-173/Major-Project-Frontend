@@ -25,17 +25,17 @@ export default function ThemeToggle({ className = "" }: ThemeToggleProps) {
     return (
         <button
             onClick={toggleTheme}
-            className={`relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${className}`}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            className={`relative w-10 h-10 p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${className}`}
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            title="Toggle theme"
         >
-            <div className="relative w-6 h-6">
+            <div className="relative w-full h-full">
                 <Sun
-                    className={`absolute inset-0 w-6 h-6 text-orange-500 transition-all duration-500 transform ${theme === "light" ? "rotate-0 opacity-100 scale-100" : "-rotate-90 opacity-0 scale-50"
+                    className={`absolute inset-0 w-full h-full text-orange-500 transition-all duration-300 transform ${theme === "light" ? "rotate-0 opacity-100 scale-100" : "-rotate-90 opacity-0 scale-50"
                         }`}
                 />
                 <Moon
-                    className={`absolute inset-0 w-6 h-6 text-primary transition-all duration-500 transform ${theme === "dark" ? "rotate-0 opacity-100 scale-100" : "rotate-90 opacity-0 scale-50"
+                    className={`absolute inset-0 w-full h-full text-primary transition-all duration-300 transform ${theme === "dark" ? "rotate-0 opacity-100 scale-100" : "rotate-90 opacity-0 scale-50"
                         }`}
                 />
             </div>
