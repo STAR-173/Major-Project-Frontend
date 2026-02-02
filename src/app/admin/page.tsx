@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useAppStore, Ticket } from "@/state/store";
+import { notify } from "@/lib/toast";
+import { safeApiCall } from "@/lib/api-wrapper";
 import { MockService } from "@/lib/api";
-import { toast } from "sonner";
 
 import LiveStats from "@/components/Admin/LiveStats";
 import ActiveTicketTable from "@/components/Admin/ActiveTicketTable";
@@ -26,38 +27,35 @@ export default function AdminDashboard() {
     // Initial Fetch & Polling
     useEffect(() => {
         const fetchAll = async () => {
-            try {
-                const [statsRes, ticketsRes] = await Promise.all([
-                    MockService.fetchStats(),
-                    MockService.fetchActiveTickets()
-                ]);
-                setStats(statsRes.data);
-                setActiveTickets(ticketsRes.data as Ticket[]); // Correctly cast using imported Ticket interface
-            } catch {
-                console.error("Failed to fetch admin data");
-            }
+            // We use safeApiCall to handle errors cleanly
+            const statsData = await safeApiCall(MockService.fetchStats, "Fetch Stats");
+            const ticketsData = await safeApiCall(MockService.fetchActiveTickets, "Fetch Tickets");
+
+            if (statsData) setStats(statsData.data);
+            if (ticketsData) setActiveTickets(ticketsData.data as Ticket[]);
         };
 
         fetchAll();
-
         const interval = setInterval(fetchAll, POLL_INTERVAL);
         return () => clearInterval(interval);
     }, [setStats, setActiveTickets]);
 
     const handleModeChange = async (mode: "MONITOR" | "ADVICE" | "AUTO") => {
-        try {
-            await MockService.setSystemMode(mode);
+        const result = await safeApiCall(
+            () => MockService.setSystemMode(mode),
+            "Set System Mode"
+        );
+
+        if (result) {
             setSystemMode(mode);
-            toast.success("Mode Updated", { description: `System now in ${mode} mode` });
-        } catch {
-            toast.error("Failed to update mode");
+            notify.success("Mode Updated", `System now in ${mode} mode`);
         }
     };
 
     const handleReset = async () => {
-        await MockService.resetSystem();
-        // Re-fetch to clear
+        await safeApiCall(MockService.resetSystem, "Reset System");
         setActiveTickets([]);
+        notify.success("System Reset", "Demo state cleared");
     };
 
     const handleViewTicket = (id: string) => {

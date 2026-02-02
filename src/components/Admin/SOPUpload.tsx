@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { UploadCloud, FileText, X } from "lucide-react";
 import { MockService } from "@/lib/api";
-import { toast } from "sonner";
+import { notify } from "@/lib/toast";
 import AdminLoadingOverlay from "@/components/Admin/AdminLoadingOverlay";
 
 export default function SOPUpload() {
@@ -31,11 +31,11 @@ export default function SOPUpload() {
 
     const validateAndSetFile = (f: File) => {
         if (f.type !== "application/pdf") {
-            toast.error("Invalid File Type", { description: "Only PDF files are allowed" });
+            notify.validation("Error: Invalid Input", "Only PDF files are allowed");
             return;
         }
         if (f.size > 10 * 1024 * 1024) { // 10MB
-            toast.error("File Too Large", { description: "Max size is 10MB" });
+            notify.validation("Error: Invalid Input", "File size exceeds 10MB limit");
             return;
         }
         setFile(f);
@@ -50,10 +50,10 @@ export default function SOPUpload() {
 
         try {
             await MockService.uploadSOP(formData);
-            toast.success("Ingested", { description: `${file.name} successfully analyzed.` });
+            notify.success("Ingested", `${file.name} successfully analyzed.`);
             setFile(null); // Reset
         } catch {
-            toast.error("Upload Failed");
+            notify.networkError(() => handleUpload());
         } finally {
             setLoading(false);
         }
