@@ -19,28 +19,28 @@ export default function AdminNav() {
                 <div>
                     <Link
                         href="/"
-                        className="inline-flex items-center text-slate-400 hover:text-white transition-colors mb-2 text-sm"
+                        className="inline-flex items-center text-text-muted hover:text-text transition-colors mb-2 text-sm"
                     >
                         <ArrowLeft className="w-4 h-4 mr-2" />
                         Back to Role Selection
                     </Link>
                     <div className="flex items-center gap-3">
-                        <div className="p-2 bg-purple-500/10 rounded-lg">
-                            <Monitor className="w-8 h-8 text-purple-400" />
+                        <div className="p-2 bg-cta/10 rounded-lg">
+                            <Monitor className="w-8 h-8 text-cta" />
                         </div>
-                        <h1 className="text-3xl font-bold text-white">
+                        <h1 className="text-3xl font-bold text-text">
                             NetOps Console
                         </h1>
                     </div>
                 </div>
-                <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm text-green-400 font-mono">System Online</span>
+                <div className="flex items-center gap-2 mr-14">
+                    <span className="w-2 h-2 bg-[var(--status-success-icon)] rounded-full animate-pulse" />
+                    <span className="text-sm text-[var(--status-success-text)] font-mono">System Online</span>
                 </div>
             </div>
 
             {/* Tabs */}
-            <div className="border-b border-gray-800 flex space-x-6">
+            <div className="border-b border-border flex space-x-6">
                 {tabs.map((tab) => {
                     const isActive = pathname === tab.href;
                     return (
@@ -50,8 +50,8 @@ export default function AdminNav() {
                             className={`
                 flex items-center gap-2 pb-3 text-sm font-medium transition-colors border-b-2
                 ${isActive
-                                    ? "text-blue-400 border-blue-500"
-                                    : "text-gray-400 border-transparent hover:text-gray-200 hover:border-gray-700"}
+                                    ? "text-primary border-primary"
+                                    : "text-text-muted border-transparent hover:text-text hover:border-border"}
               `}
                         >
                             <tab.icon className="w-4 h-4" />

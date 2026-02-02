@@ -14,7 +14,7 @@ export default function ActiveTicketTable({ tickets, onView }: ActiveTicketTable
                     <Table className="w-5 h-5 text-primary" />
                     Active Ticket Stream
                 </h3>
-                <span className="text-xs text-green-500 dark:text-green-400 flex items-center gap-1 animate-pulse">
+                <span className="text-xs text-[var(--status-success-text)] flex items-center gap-1 animate-pulse">
                     <RefreshCw className="w-3 h-3 animate-spin" />
                     Live
                 </span>
@@ -45,15 +45,15 @@ export default function ActiveTicketTable({ tickets, onView }: ActiveTicketTable
                                     <td className="p-4 text-text font-medium">{ticket.title}</td>
                                     <td className="p-4">
                                         <span className={`px-2 py-1 rounded text-xs font-semibold border
-                      ${ticket.status === 'AI_PROCESSING' ? 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-800' :
-                                                'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/50 dark:text-amber-300 dark:border-amber-800'}
+                      ${ticket.status === 'AI_PROCESSING' ? 'bg-[var(--status-info-bg)] text-[var(--status-info-text)] border-[var(--status-info-border)]' :
+                                                'bg-[var(--status-warning-bg)] text-[var(--status-warning-text)] border-[var(--status-warning-border)]'}
                     `}>
                                             {ticket.status}
                                         </span>
                                     </td>
                                     <td className="p-4">
-                                        <span className={`${ticket.priority === 'High' ? 'text-red-500 dark:text-red-400' :
-                                            ticket.priority === 'Medium' ? 'text-amber-600 dark:text-amber-400' : 'text-text-muted'
+                                        <span className={`${ticket.priority === 'High' ? 'text-[var(--status-error-text)]' :
+                                            ticket.priority === 'Medium' ? 'text-[var(--status-warning-text)]' : 'text-text-muted'
                                             }`}>
                                             {ticket.priority}
                                         </span>

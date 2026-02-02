@@ -8,9 +8,9 @@ export default function KnowledgeBasePage() {
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Placeholder for future list */}
-                <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 opacity-50">
-                    <h3 className="text-white font-semibold mb-2">Recent Ingestions</h3>
-                    <p className="text-gray-500 text-sm">No recent documents found.</p>
+                <div className="bg-surface border border-border rounded-xl p-6 opacity-50 shadow-soft transition-colors duration-300">
+                    <h3 className="text-text font-semibold mb-2">Recent Ingestions</h3>
+                    <p className="text-text-muted text-sm">No recent documents found.</p>
                 </div>
             </div>
         </div>

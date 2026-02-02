@@ -24,15 +24,15 @@ export default function MessageList({ messages }: MessageListProps) {
                     >
                         <div className={`
               max-w-[80%] rounded-2xl p-4 shadow-sm relative group
-              ${isUser ? "bg-cta text-white" : "bg-surface border border-border shadow-soft"}
+              ${isUser ? "bg-cta text-white" : "bg-background border border-border shadow-soft"}
             `}>
                             <div className="flex items-center space-x-2 mb-1">
                                 {isUser ? (
                                     <span className="text-xs font-semibold text-white/90">You</span>
                                 ) : (
                                     <>
-                                        <div className="w-5 h-5 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
-                                            <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400">AI</span>
+                                        <div className="w-5 h-5 bg-[var(--status-info-bg)] rounded-full flex items-center justify-center">
+                                            <span className="text-[10px] font-bold text-[var(--status-info-text)]">AI</span>
                                         </div>
                                         <span className="text-xs font-semibold text-primary">Support Agent</span>
                                     </>

@@ -123,7 +123,7 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
                             {fetching ? (
                                 <div className="h-64 animate-pulse bg-background rounded-lg" />
                             ) : (
-                                <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 shadow-inner">
+                                <div className="p-4 bg-[var(--terminal-bg)] rounded-lg border border-[var(--terminal-border)] shadow-inner transition-colors duration-300">
                                     <RawJsonViewer data={payload} />
                                 </div>
                             )}

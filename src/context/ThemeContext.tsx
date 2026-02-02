@@ -14,7 +14,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [theme, setThemeState] = useState<Theme>("light");
-    const [mounted, setMounted] = useState(false);
+
 
     // Apply theme to document
     const applyTheme = (newTheme: Theme) => {
@@ -28,7 +28,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
 
     useEffect(() => {
-        setMounted(true);
+
 
         // Check localStorage or system preference
         const savedTheme = localStorage.getItem("app-theme") as Theme | null;
@@ -83,10 +83,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setTheme(theme === "light" ? "dark" : "light");
     };
 
-    // Avoid hydration mismatch by rendering nothing until mounted
-    if (!mounted) {
-        return <>{children}</>;
-    }
+
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>

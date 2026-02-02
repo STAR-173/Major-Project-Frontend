@@ -123,7 +123,7 @@ export default function NewTicketPage() {
                                         type="radio"
                                         value={p}
                                         {...register("priority")}
-                                        className="w-4 h-4 text-cta border-gray-300 focus:ring-cta"
+                                        className="w-4 h-4 text-cta border-border focus:ring-cta"
                                     />
                                     <span className={p === "High" ? "text-red-600 font-medium" : "text-text"}>{p}</span>
                                 </label>

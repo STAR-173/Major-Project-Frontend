@@ -120,10 +120,10 @@ export default function TicketDetailScreen({ params }: TicketDetailProps) {
                         </h1>
                         <div className="flex items-center text-sm text-text-muted mt-1 space-x-3">
                             <span>#{currentTicket.id}</span>
-                            <span className={`px-2 py-0.5 rounded-full text-xs font-medium 
-                ${currentTicket.status === 'RESOLVED' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
-                                    currentTicket.status === 'AI_PROCESSING' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' :
-                                        'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-xs font-medium border
+                ${currentTicket.status === 'RESOLVED' ? 'bg-[var(--status-success-bg)] text-[var(--status-success-text)] border-[var(--status-success-border)]' :
+                                    currentTicket.status === 'AI_PROCESSING' ? 'bg-[var(--status-info-bg)] text-[var(--status-info-text)] border-[var(--status-info-border)]' :
+                                        'bg-[var(--status-warning-bg)] text-[var(--status-warning-text)] border-[var(--status-warning-border)]'}`}>
                                 {currentTicket.status}
                             </span>
                         </div>

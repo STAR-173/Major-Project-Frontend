@@ -25,16 +25,16 @@ export default function TicketList({ tickets, onTicketClick }: TicketListProps) 
                                 <span>{ticket.id}</span>
                                 <span>•</span>
                                 <span className={`
-                  px-2 py-0.5 rounded-full text-xs font-medium
-                  ${ticket.status === 'RESOLVED' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
-                                        ticket.status === 'AI_PROCESSING' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' :
-                                            'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'}
+                  px-2 py-0.5 rounded-full text-xs font-medium border
+                  ${ticket.status === 'RESOLVED' ? 'bg-[var(--status-success-bg)] text-[var(--status-success-text)] border-[var(--status-success-border)]' :
+                                        ticket.status === 'AI_PROCESSING' ? 'bg-[var(--status-info-bg)] text-[var(--status-info-text)] border-[var(--status-info-border)]' :
+                                            'bg-[var(--status-warning-bg)] text-[var(--status-warning-text)] border-[var(--status-warning-border)]'}
                 `}>
                                     {ticket.status.replace('_', ' ')}
                                 </span>
                                 <span>•</span>
-                                <span className={`text-xs ${ticket.priority === 'High' ? 'text-red-500 dark:text-red-400' :
-                                    ticket.priority === 'Medium' ? 'text-yellow-600 dark:text-yellow-400' : 'text-text-muted'
+                                <span className={`text-xs ${ticket.priority === 'High' ? 'text-[var(--status-error-text)]' :
+                                    ticket.priority === 'Medium' ? 'text-[var(--status-warning-text)]' : 'text-text-muted'
                                     }`}>
                                     {ticket.priority}
                                 </span>
@@ -44,7 +44,7 @@ export default function TicketList({ tickets, onTicketClick }: TicketListProps) 
 
                     {/* Chevron: Hidden on very small screens or aligned right */}
                     <div className="hidden sm:block">
-                        <ChevronRight className="w-5 h-5 text-border group-hover:text-cta group-hover:translate-x-1 transition-all" />
+                        <ChevronRight className="w-5 h-5 text-text-muted group-hover:text-cta group-hover:translate-x-1 transition-all" />
                     </div>
                 </div>
             ))}

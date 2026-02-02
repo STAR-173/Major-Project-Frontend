@@ -11,30 +11,30 @@ export default function RawJsonViewer({ data, level = 0 }: JsonProps) {
 
         return (
             <div style={{ marginLeft: level * 12 }} className="font-mono text-xs">
-                <span className="text-blue-400">{isArray ? '[' : '{'}</span>
+                <span className="text-[var(--terminal-bracket)]">{isArray ? '[' : '{'}</span>
                 {keys.map((key, i) => (
                     <div key={key} className="my-0.5">
-                        <span className="text-purple-400 ml-2">&quot;{key}&quot;</span>:
+                        <span className="text-[var(--terminal-keyword)] ml-2">&quot;{key}&quot;</span>:
                         <RawJsonViewer data={data[key]} level={level + 1} />
-                        {i < keys.length - 1 && <span className="text-gray-500">,</span>}
+                        {i < keys.length - 1 && <span className="text-[var(--terminal-text-muted)]">,</span>}
                     </div>
                 ))}
-                <span className="text-blue-400">{isArray ? ']' : '}'}</span>
+                <span className="text-[var(--terminal-bracket)]">{isArray ? ']' : '}'}</span>
             </div>
         );
     }
 
     // Primitive Rendering
-    let color = "text-gray-300";
+    let color = "text-[var(--terminal-text)]";
     let display = String(data);
 
     if (typeof data === 'string') {
-        color = "text-emerald-400";
+        color = "text-[var(--terminal-string)]";
         display = `"${data}"`;
     } else if (typeof data === 'number') {
-        color = "text-orange-400";
+        color = "text-[var(--terminal-number)]";
     } else if (typeof data === 'boolean') {
-        color = "text-red-400";
+        color = "text-[var(--terminal-boolean)]";
     }
 
     return <span className={`${color} ml-2 break-all`}>{display}</span>;

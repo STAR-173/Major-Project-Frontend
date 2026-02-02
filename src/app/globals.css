@@ -112,7 +112,7 @@
     --color-border: #E5E5E5;
   }
 
-  .user-portal-theme[data-theme="dark"] {
+  [data-theme="dark"] .user-portal-theme {
     /* Dark Mode (Inverted User Portal) */
     --color-primary: #F5F5F5;
     /* White-ish */
@@ -150,7 +150,7 @@
     --color-border: #CBD5E1;
   }
 
-  .admin-console-theme[data-theme="dark"] {
+  [data-theme="dark"] .admin-console-theme {
     /* Dark Mode (Original Admin Design) */
     --color-background-primary: #020617;
     /* Slate 950 */
@@ -167,6 +167,93 @@
     --color-text-secondary: #94A3B8;
     --color-border: #1E293B;
   }
+
+  /* -------------------------------------------------------------------------
+   * STATUS COLORS (Light Mode)
+   * Used for status badges, indicators, and feedback
+   * ------------------------------------------------------------------------- */
+  :root {
+    /* Success */
+    --status-success-bg: #DCFCE7;
+    --status-success-text: #166534;
+    --status-success-border: #BBF7D0;
+    --status-success-icon: #22C55E;
+
+    /* Warning */
+    --status-warning-bg: #FEF9C3;
+    --status-warning-text: #854D0E;
+    --status-warning-border: #FDE047;
+    --status-warning-icon: #EAB308;
+
+    /* Error / Danger */
+    --status-error-bg: #FEE2E2;
+    --status-error-text: #991B1B;
+    --status-error-border: #FECACA;
+    --status-error-icon: #EF4444;
+
+    /* Info / Processing */
+    --status-info-bg: #DBEAFE;
+    --status-info-text: #1E40AF;
+    --status-info-border: #BFDBFE;
+    --status-info-icon: #3B82F6;
+
+    /* Terminal/Code Viewer Colors */
+    --terminal-bg: #1E293B;
+    --terminal-bg-header: #0F172A;
+    --terminal-border: #334155;
+    --terminal-text: #E2E8F0;
+    --terminal-text-muted: #64748B;
+    --terminal-accent: #10B981;
+    --terminal-keyword: #818CF8;
+    --terminal-string: #34D399;
+    --terminal-number: #FB923C;
+    --terminal-boolean: #F87171;
+    --terminal-bracket: #60A5FA;
+    --terminal-warn: #FBBF24;
+    --terminal-debug: #60A5FA;
+  }
+
+  /* Status Colors (Dark Mode) */
+  [data-theme="dark"] {
+    /* Success */
+    --status-success-bg: rgba(34, 197, 94, 0.15);
+    --status-success-text: #86EFAC;
+    --status-success-border: rgba(34, 197, 94, 0.3);
+    --status-success-icon: #4ADE80;
+
+    /* Warning */
+    --status-warning-bg: rgba(234, 179, 8, 0.15);
+    --status-warning-text: #FDE047;
+    --status-warning-border: rgba(234, 179, 8, 0.3);
+    --status-warning-icon: #FACC15;
+
+    /* Error / Danger */
+    --status-error-bg: rgba(239, 68, 68, 0.15);
+    --status-error-text: #FCA5A5;
+    --status-error-border: rgba(239, 68, 68, 0.3);
+    --status-error-icon: #F87171;
+
+    /* Info / Processing */
+    --status-info-bg: rgba(59, 130, 246, 0.15);
+    --status-info-text: #93C5FD;
+    --status-info-border: rgba(59, 130, 246, 0.3);
+    --status-info-icon: #60A5FA;
+
+    /* Terminal/Code Viewer Colors (Dark) */
+    --terminal-bg: #020617;
+    --terminal-bg-header: #0F172A;
+    --terminal-border: #1E293B;
+    --terminal-text: #E2E8F0;
+    --terminal-text-muted: #475569;
+    --terminal-accent: #10B981;
+    --terminal-keyword: #A5B4FC;
+    --terminal-string: #6EE7B7;
+    --terminal-number: #FDBA74;
+    --terminal-boolean: #FCA5A5;
+    --terminal-bracket: #93C5FD;
+    --terminal-warn: #FDE047;
+    --terminal-debug: #93C5FD;
+  }
 }
 
 /* Base styles using variables */
@@ -175,6 +262,7 @@ html {
   color: var(--color-text-primary);
   background-color: var(--color-background-primary);
   transition: background-color 300ms ease, color 300ms ease;
+  color-scheme: light dark;
 }
 
 body {
@@ -232,6 +320,6 @@ h6 {
 
   /* Input component */
   .input {
-    @apply px-4 py-3 border border-[var(--color-border)] rounded-soft text-base bg-[var(--color-background-secondary)] text-[var(--color-text-primary)] transition-colors duration-normal focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20;
+    @apply px-4 py-3 border border-[var(--color-border)] rounded-soft text-base bg-[var(--color-background-secondary)] text-[var(--color-text-primary)] transition-colors duration-normal focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)];
   }
 }

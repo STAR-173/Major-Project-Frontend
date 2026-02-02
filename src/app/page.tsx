@@ -2,11 +2,10 @@
 
 import { Users, Shield, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+
 import TopBar from "@/components/TopBar";
 
 export default function RoleSelection() {
-  const [hoveredRole, setHoveredRole] = useState<"user" | "admin" | null>(null);
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-background p-6 pt-24 relative overflow-hidden transition-colors duration-300">
@@ -24,8 +23,6 @@ export default function RoleSelection() {
         <Link
           href="/user"
           className="group relative bg-surface border border-border rounded-3xl p-8 hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center overflow-hidden"
-          onMouseEnter={() => setHoveredRole("user")}
-          onMouseLeave={() => setHoveredRole(null)}
         >
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -49,8 +46,6 @@ export default function RoleSelection() {
         <Link
           href="/admin"
           className="group relative bg-surface border border-border rounded-3xl p-8 hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center overflow-hidden"
-          onMouseEnter={() => setHoveredRole("admin")}
-          onMouseLeave={() => setHoveredRole(null)}
         >
           <div className="absolute inset-0 bg-gradient-to-br from-cta/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 

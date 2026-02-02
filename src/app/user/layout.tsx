@@ -26,12 +26,13 @@ export default function UserLayout({
 }>) {
     return (
         <div className={`${firaCode.variable} ${firaSans.variable} user-portal-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white relative`}>
-            {/* 
-                User Portal Scoped Design Tokens 
+            {/*
+                User Portal Scoped Design Tokens
                 Managed via .user-portal-theme class in globals.css
             */}
+            {/* Theme Toggle - Fixed position in top right corner */}
+            <ThemeToggle className="fixed top-4 right-4 md:top-6 md:right-6 z-50" />
             <div className="max-w-[1200px] mx-auto p-4 md:p-8">
-                <ThemeToggle className="absolute top-4 right-4 md:top-8 md:right-8" />
                 {children}
             </div>
         </div>

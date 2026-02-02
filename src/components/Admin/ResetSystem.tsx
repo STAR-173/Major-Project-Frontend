@@ -24,13 +24,13 @@ export default function ResetSystem({ onReset }: ResetSystemProps) {
     };
 
     return (
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 flex flex-col justify-between">
+        <div className="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between shadow-soft transition-colors duration-300">
             <div>
-                <div className="flex items-center gap-2 mb-2 text-red-500">
+                <div className="flex items-center gap-2 mb-2 text-[var(--status-error-text)]">
                     <AlertTriangle className="w-5 h-5" />
                     <h3 className="font-semibold">Danger Zone</h3>
                 </div>
-                <p className="text-sm text-gray-500 mb-4">
+                <p className="text-sm text-text-muted mb-4">
                     Reset traffic simulation and clear all generated tickets.
                 </p>
             </div>
@@ -41,8 +41,8 @@ export default function ResetSystem({ onReset }: ResetSystemProps) {
                 className={`
           w-full flex items-center justify-center gap-2 py-3 rounded-lg font-semibold transition-all
           ${confirming
-                        ? "bg-red-600 hover:bg-red-700 text-white animate-pulse"
-                        : "bg-red-950 text-red-500 hover:bg-red-900 border border-red-900"}
+                        ? "bg-[var(--status-error-icon)] hover:opacity-90 text-white animate-pulse"
+                        : "bg-[var(--status-error-bg)] text-[var(--status-error-text)] hover:bg-[var(--status-error-border)] border border-[var(--status-error-border)]"}
         `}
             >
                 <Trash2 className="w-4 h-4" />

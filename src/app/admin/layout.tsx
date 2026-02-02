@@ -27,14 +27,14 @@ export default function AdminLayout({
 }>) {
     return (
         <div className={`${firaCode.variable} ${firaSans.variable} admin-console-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white relative`}>
-            {/* 
-                Admin Console Scoped Design Tokens 
+            {/*
+                Admin Console Scoped Design Tokens
                 Managed via .admin-console-theme class in globals.css
             */}
+            {/* Theme Toggle - Fixed position in top right corner */}
+            <ThemeToggle className="fixed top-6 right-6 z-50" />
             <div className="w-full h-full p-6 md:p-8">
                 <AdminNav />
-                {/* Position ThemeToggle absolute to the container, aligning with padding */}
-                <ThemeToggle className="absolute top-6 right-6" />
                 {children}
             </div>
         </div>

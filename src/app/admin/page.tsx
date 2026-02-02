@@ -88,13 +88,13 @@ export default function AdminDashboard() {
                         <ResetSystem onReset={handleReset} />
 
                         {/* Context Widget */}
-                        <div className="flex-1 bg-gray-900 border border-gray-800 rounded-xl p-6 text-sm text-gray-400">
-                            <h3 className="text-white font-semibold mb-2">System Logs</h3>
+                        <div className="flex-1 bg-[var(--terminal-bg)] border border-[var(--terminal-border)] rounded-xl p-6 text-sm text-[var(--terminal-text-muted)] transition-colors duration-300">
+                            <h3 className="text-text font-semibold mb-2">System Logs</h3>
                             <div className="font-mono space-y-1 opacity-70">
                                 <p>&gt; Initializing Neural Net...</p>
                                 <p>&gt; Loaded 14 active nodes</p>
                                 <p>&gt; Polling intervals synced (2000ms)</p>
-                                <p className="text-blue-400">&gt; AI Agent Active (v2.4)</p>
+                                <p className="text-[var(--terminal-accent)]">&gt; AI Agent Active (v2.4)</p>
                             </div>
                         </div>
                     </div>
