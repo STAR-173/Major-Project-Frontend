@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     description: "Network Operations Center",
 };
 
+import AdminNav from "@/components/Admin/AdminNav";
+
 export default function AdminLayout({
     children,
 }: Readonly<{
@@ -48,7 +50,8 @@ export default function AdminLayout({
         body { font-family: var(--font-body); }
       `}</style>
 
-            <div className="w-full h-full">
+            <div className="w-full h-full p-6 md:p-8">
+                <AdminNav />
                 {children}
             </div>
         </div>

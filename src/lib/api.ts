@@ -148,5 +148,11 @@ export const MockService = {
         await delay(1500);
         console.log("[Mock] System Reset");
         return { success: true };
+    },
+
+    uploadSOP: async (formData: FormData) => {
+        await delay(2000); // Simulate upload time
+        console.log("[Mock] Uploading SOP", formData);
+        return { success: true };
     }
 };

@@ -3,8 +3,6 @@
 import { useEffect } from "react";
 import { useAppStore, Ticket } from "@/state/store";
 import { MockService } from "@/lib/api";
-import { Monitor, ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { toast } from "sonner";
 
 import LiveStats from "@/components/Admin/LiveStats";
@@ -65,29 +63,8 @@ export default function AdminDashboard() {
     };
 
     return (
-        <div className="min-h-screen p-6 md:p-8 bg-slate-950">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-8">
-                <div>
-                    <Link
-                        href="/"
-                        className="inline-flex items-center text-slate-400 hover:text-white transition-colors mb-2 text-sm"
-                    >
-                        <ArrowLeft className="w-4 h-4 mr-2" />
-                        Back to Role Selection
-                    </Link>
-                    <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-                        <div className="p-2 bg-purple-500/10 rounded-lg">
-                            <Monitor className="w-8 h-8 text-purple-400" />
-                        </div>
-                        NetOps Console
-                    </h1>
-                </div>
-                <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm text-green-400 font-mono">System Online</span>
-                </div>
-            </div>
+        <div className="min-h-screen">
+            {/* Header moved to AdminLayout via AdminNav */}
 
             {/* Grid Layout */}
             <div className="space-y-6 max-w-[1600px] mx-auto">
