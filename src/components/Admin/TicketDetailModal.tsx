@@ -74,28 +74,28 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
     return (
         <>
             <Modal isOpen={!!ticketId} onClose={onClose}>
-                <div className="h-[80vh] flex flex-col">
+                <div className="h-[80vh] flex flex-col bg-background text-text">
                     {/* Box Header */}
-                    <div className="p-6 border-b border-gray-800 bg-gray-900/50 flex justify-between items-center">
+                    <div className="p-6 border-b border-border bg-black/5 dark:bg-white/5 flex justify-between items-center">
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <Maximize className="w-4 h-4 text-blue-500" />
-                                <span className="text-xs uppercase tracking-wider text-blue-500 font-bold">Inspection Mode</span>
+                                <Maximize className="w-4 h-4 text-primary" />
+                                <span className="text-xs uppercase tracking-wider text-primary font-bold">Inspection Mode</span>
                             </div>
-                            <h2 className="text-2xl font-bold text-white">Ticket {ticketId}</h2>
+                            <h2 className="text-2xl font-bold text-text">Ticket {ticketId}</h2>
                         </div>
 
                         <div className="flex gap-3 pr-12"> {/* pr-12 for close button space */}
                             <button
                                 onClick={() => setConfirmAction("ESCALATE")}
-                                className="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-lg transition-all text-sm font-semibold border border-red-500/20"
+                                className="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all text-sm font-semibold border border-red-500/20"
                             >
                                 <AlertTriangle className="w-4 h-4" />
                                 Force Stop
                             </button>
                             <button
                                 onClick={() => setConfirmAction("ROLLBACK")}
-                                className="flex items-center gap-2 px-4 py-2 bg-orange-500/10 text-orange-400 hover:bg-orange-500 hover:text-white rounded-lg transition-all text-sm font-semibold border border-orange-500/20"
+                                className="flex items-center gap-2 px-4 py-2 bg-orange-500/10 text-orange-500 hover:bg-orange-500 hover:text-white rounded-lg transition-all text-sm font-semibold border border-orange-500/20"
                             >
                                 <Rewind className="w-4 h-4" />
                                 Rollback
@@ -106,10 +106,10 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
                     {/* Body */}
                     <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
                         {/* Left: Terminal */}
-                        <div className="p-6 border-r border-gray-800 bg-black/40">
-                            <h3 className="text-sm font-semibold text-gray-400 mb-4">Neural Decision Chain</h3>
+                        <div className="p-6 border-r border-border bg-black/5 dark:bg-black/20">
+                            <h3 className="text-sm font-semibold text-text-muted mb-4">Neural Decision Chain</h3>
                             {fetching ? (
-                                <div className="h-64 animate-pulse bg-gray-900 rounded-lg" />
+                                <div className="h-64 animate-pulse bg-surface rounded-lg" />
                             ) : (
                                 <div className="h-full max-h-[500px]">
                                     <ThoughtChainTerminal logs={logs} />
@@ -118,12 +118,12 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
                         </div>
 
                         {/* Right: Json */}
-                        <div className="p-6 bg-gray-900/20 overflow-y-auto">
-                            <h3 className="text-sm font-semibold text-gray-400 mb-4">Raw Payload DNA</h3>
+                        <div className="p-6 overflow-y-auto bg-transparent">
+                            <h3 className="text-sm font-semibold text-text-muted mb-4">Raw Payload DNA</h3>
                             {fetching ? (
-                                <div className="h-64 animate-pulse bg-gray-900 rounded-lg" />
+                                <div className="h-64 animate-pulse bg-surface rounded-lg" />
                             ) : (
-                                <div className="p-4 bg-gray-950 rounded-lg border border-gray-800">
+                                <div className="p-4 bg-slate-950 rounded-lg border border-slate-800">
                                     <RawJsonViewer data={payload} />
                                 </div>
                             )}

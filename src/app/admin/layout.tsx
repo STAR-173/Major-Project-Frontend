@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Fira_Code, Fira_Sans } from "next/font/google";
+import AdminNav from "@/components/Admin/AdminNav";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const firaCode = Fira_Code({
     subsets: ["latin"],
@@ -18,40 +20,21 @@ export const metadata: Metadata = {
     description: "Network Operations Center",
 };
 
-import AdminNav from "@/components/Admin/AdminNav";
-
 export default function AdminLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
     return (
-        <div className={`${firaCode.variable} ${firaSans.variable} min-h-screen bg-slate-950 text-slate-50 font-body selection:bg-blue-500 selection:text-white`}>
+        <div className={`${firaCode.variable} ${firaSans.variable} admin-console-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white relative`}>
             {/* 
-        Admin Console Scoped Design Tokens 
-        Dark Mode (OLED) - Slate 950 Background
-      */}
-            <style>{`
-        :root {
-          /* Palette: Dark Mode */
-          --color-background: #020617; /* Slate 950 */
-          --color-surface: #0f172a; /* Slate 900 */
-          --color-primary: #3b82f6; /* Blue 500 */
-          --color-secondary: #64748b; /* Slate 500 */
-          --color-cta: #f59e0b; /* Amber 500 */
-          --color-text: #f8fafc; /* Slate 50 */
-          
-          /* Typography */
-          --font-heading: var(--font-heading);
-          --font-body: var(--font-body);
-        }
-        
-        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
-        body { font-family: var(--font-body); }
-      `}</style>
-
+                Admin Console Scoped Design Tokens 
+                Managed via .admin-console-theme class in globals.css
+            */}
             <div className="w-full h-full p-6 md:p-8">
                 <AdminNav />
+                {/* Position ThemeToggle absolute to the container, aligning with padding */}
+                <ThemeToggle className="absolute top-6 right-6" />
                 {children}
             </div>
         </div>

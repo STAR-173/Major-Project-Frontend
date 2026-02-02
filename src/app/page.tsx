@@ -8,6 +8,7 @@ import { Zap, Users, Shield, ArrowRight } from "lucide-react";
 import { useAppStore, Ticket } from "@/state/store";
 import { MockService } from "@/lib/api";
 import { safeApiCall } from "@/lib/api-wrapper";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -61,10 +62,10 @@ export default function Home() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="relative animate-pulse">
-          <div className="w-32 h-32 bg-blue-100 rounded-[50%] flex items-center justify-center shadow-xl shadow-blue-200/50">
+          <div className="w-32 h-32 bg-surface border-2 border-primary rounded-[50%] flex items-center justify-center shadow-xl">
             <Zap className="w-12 h-12 text-primary animate-bounce" />
           </div>
-          <p className="absolute -bottom-12 left-0 right-0 text-center text-muted text-sm font-medium tracking-wide">
+          <p className="absolute -bottom-12 left-0 right-0 text-center text-text-muted text-sm font-medium tracking-wide">
             INITIALIZING
           </p>
         </div>
@@ -73,16 +74,18 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background p-6">
+    <main className="min-h-screen flex items-center justify-center bg-background p-6 relative">
+      <ThemeToggle className="absolute top-6 right-6" />
+
       <div className="w-full max-w-4xl animate-[fadeIn_0.5s_ease-out]">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-50 rounded-2xl mb-6 text-primary shadow-sm">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-surface border border-border rounded-2xl mb-6 text-primary shadow-soft">
             <Users className="w-8 h-8" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
             Who are you?
           </h1>
-          <p className="text-muted text-lg max-w-lg mx-auto">
+          <p className="text-text-muted text-lg max-w-lg mx-auto">
             Select your role to access the appropriate support portal.
           </p>
         </div>
@@ -91,19 +94,19 @@ export default function Home() {
           {/* Employee Link */}
           <button
             onClick={handleEmployeeEntry}
-            className="group relative bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-transparent hover:border-blue-100 hover:-translate-y-1 overflow-hidden"
+            className="group relative bg-surface p-8 rounded-2xl shadow-soft hover:shadow-card transition-all duration-300 border border-transparent hover:border-primary hover:-translate-y-1 overflow-hidden"
           >
             <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="flex items-start justify-between mb-8">
-              <div className="p-3 bg-blue-50 rounded-xl group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+              <div className="p-3 bg-background rounded-xl group-hover:bg-primary group-hover:text-white transition-colors duration-300 text-primary">
                 <Users className="w-6 h-6" />
               </div>
-              <ArrowRight className="w-5 h-5 text-muted group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
+              <ArrowRight className="w-5 h-5 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
             </div>
-            <h2 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors text-left">
+            <h2 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors text-left text-text">
               I am Employee
             </h2>
-            <p className="text-muted group-hover:text-slate-600 transition-colors text-left">
+            <p className="text-text-muted group-hover:text-text transition-colors text-left">
               Access support tickets, report issues, and view history.
             </p>
           </button>
@@ -111,26 +114,26 @@ export default function Home() {
           {/* NetOps Link */}
           <button
             onClick={handleNetOpsEntry}
-            className="group relative bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-transparent hover:border-purple-100 hover:-translate-y-1 overflow-hidden"
+            className="group relative bg-surface p-8 rounded-2xl shadow-soft hover:shadow-card transition-all duration-300 border border-transparent hover:border-text group-hover:border-primary hover:-translate-y-1 overflow-hidden"
           >
-            <div className="absolute top-0 left-0 w-1 h-full bg-purple-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute top-0 left-0 w-1 h-full bg-cta opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="flex items-start justify-between mb-8">
-              <div className="p-3 bg-purple-50 rounded-xl text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300">
+              <div className="p-3 bg-background rounded-xl text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
                 <Shield className="w-6 h-6" />
               </div>
-              <ArrowRight className="w-5 h-5 text-muted group-hover:text-purple-600 group-hover:translate-x-1 transition-all duration-300" />
+              <ArrowRight className="w-5 h-5 text-text-muted group-hover:text-secondary group-hover:translate-x-1 transition-all duration-300" />
             </div>
-            <h2 className="text-2xl font-bold mb-2 group-hover:text-purple-600 transition-colors text-left">
+            <h2 className="text-2xl font-bold mb-2 group-hover:text-secondary transition-colors text-left text-text">
               I am NetOps
             </h2>
-            <p className="text-muted group-hover:text-slate-600 transition-colors text-left">
+            <p className="text-text-muted group-hover:text-text transition-colors text-left">
               Monitor network status, manage tickets, and system controls.
             </p>
           </button>
         </div>
 
         <div className="mt-16 text-center">
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-text-muted">
             AI-Powered Network Support System v1.0
           </p>
         </div>
