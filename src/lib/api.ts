@@ -30,6 +30,7 @@ interface TicketPayload {
     title: string;
     description: string;
     priority: "High" | "Medium" | "Low";
+    category: string;
 }
 
 // API Methods with mocked implementations
