@@ -64,6 +64,35 @@
     --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
   }
 
+  /* Toast Theme Variables */
+  :root {
+    /* Error / Network */
+    --toast-error-bg: #FEE2E2;
+    --toast-error-text: #991B1B;
+    --toast-error-border: #EF4444;
+    --toast-error-icon: #DC2626;
+
+    /* Success */
+    --toast-success-bg: #DCFCE7;
+    --toast-success-text: #166534;
+    --toast-success-border: #22C55E;
+    --toast-success-icon: #16A34A;
+  }
+
+  [data-theme="dark"] {
+    /* Error / Network (Dark) */
+    --toast-error-bg: #450A0A;
+    --toast-error-text: #FECACA;
+    --toast-error-border: #EF4444;
+    --toast-error-icon: #F87171;
+
+    /* Success (Dark) */
+    --toast-success-bg: #052E16;
+    --toast-success-text: #86EFAC;
+    --toast-success-border: #22C55E;
+    --toast-success-icon: #4ADE80;
+  }
+
   /* -------------------------------------------------------------------------
    * USER PORTAL THEME SCOPE
    * Minimal Black + Accent Gold

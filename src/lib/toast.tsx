@@ -7,8 +7,8 @@ export const notify = {
     success: (message: string, description?: string) => {
         toast.success(message, {
             description,
-            icon: <Check className="w-5 h-5 text-green-500" />,
-            className: "border-green-500/20 bg-green-500/5",
+            icon: <Check className="w-5 h-5 text-toast-success-icon" />,
+            className: "!bg-toast-success-bg !border-toast-success-border !text-toast-success-text",
         });
     },
 
@@ -16,8 +16,8 @@ export const notify = {
     validation: (message: string = "Error: Invalid Input", description?: string) => {
         toast.error(message, {
             description,
-            icon: <AlertCircle className="w-5 h-5 text-red-500" />,
-            className: "border-red-500/20 bg-red-500/5",
+            icon: <AlertCircle className="w-5 h-5 text-toast-error-icon" />,
+            className: "!bg-toast-error-bg !border-toast-error-border !text-toast-error-text",
         });
     },
 
@@ -25,8 +25,8 @@ export const notify = {
     networkError: (retryFn?: () => void) => {
         toast.error("Error: 500/Timeout", {
             description: "Network failure or server error",
-            icon: <WifiOff className="w-5 h-5 text-red-500" />,
-            className: "border-red-500/20 bg-red-500/5",
+            icon: <WifiOff className="w-5 h-5 text-toast-error-icon" />,
+            className: "!bg-toast-error-bg !border-toast-error-border !text-toast-error-text",
             action: retryFn ? {
                 label: "Retry",
                 onClick: retryFn,
