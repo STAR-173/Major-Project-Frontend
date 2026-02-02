@@ -71,16 +71,16 @@ export default function NewTicketPage() {
             <div className="mb-8">
                 <Link
                     href="/user"
-                    className="inline-flex items-center text-secondary hover:text-primary transition-colors mb-4"
+                    className="inline-flex items-center text-text-muted hover:text-primary transition-colors mb-4"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back to Tickets
                 </Link>
                 <h1 className="text-3xl font-bold text-text mb-2 font-heading">New Ticket</h1>
-                <p className="text-secondary font-body">Report an issue to the network operations team.</p>
+                <p className="text-text-muted font-body">Report an issue to the network operations team.</p>
             </div>
 
-            <div className="card bg-white p-6 md:p-8 rounded-card shadow-md">
+            <div className="card p-6 md:p-8">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
 
                     {/* Title */}

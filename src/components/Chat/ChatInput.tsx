@@ -21,9 +21,9 @@ export default function ChatInput({ isLocked, onSend }: ChatInputProps) {
     };
 
     return (
-        <div className="mt-4 p-4 bg-white border-t border-gray-100 rounded-b-xl">
+        <div className="mt-4 p-4 bg-surface border-t border-border rounded-b-xl">
             {isLocked ? (
-                <div className="flex items-center justify-center p-4 bg-gray-50 rounded-lg border border-gray-100 text-gray-500">
+                <div className="flex items-center justify-center p-4 bg-background rounded-lg border border-border text-text-muted">
                     <Lock className="w-4 h-4 mr-2" />
                     <span className="text-sm font-medium">UI: Input Blocked (AI Active)</span>
                     <Loader2 className="w-4 h-4 ml-2 animate-spin text-cta" />
@@ -36,7 +36,7 @@ export default function ChatInput({ isLocked, onSend }: ChatInputProps) {
                         onChange={(e) => setText(e.target.value)}
                         placeholder="Type your message..."
                         aria-label="Message input"
-                        className="flex-1 input bg-gray-50 focus:bg-white transition-colors"
+                        className="flex-1 input bg-background focus:bg-surface transition-colors"
                         disabled={sending}
                     />
                     <button

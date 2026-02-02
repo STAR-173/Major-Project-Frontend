@@ -9,7 +9,7 @@ export default function MessageList({ messages }: MessageListProps) {
     return (
         <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[300px] max-h-[500px]">
             {messages.length === 0 && (
-                <div className="flex flex-col items-center justify-center h-full text-secondary opacity-50">
+                <div className="flex flex-col items-center justify-center h-full text-text-muted opacity-50">
                     <MessageCircle className="w-8 h-8 mb-2" />
                     <p>No messages yet. Start the conversation!</p>
                 </div>
@@ -24,20 +24,20 @@ export default function MessageList({ messages }: MessageListProps) {
                     >
                         <div className={`
               max-w-[80%] rounded-2xl p-4 shadow-sm relative group
-              ${isUser ? "bg-cta text-white" : "bg-white border border-gray-100"}
+              ${isUser ? "bg-cta text-white" : "bg-surface border border-border shadow-soft"}
             `}>
                             <div className="flex items-center space-x-2 mb-1">
                                 {isUser ? (
                                     <span className="text-xs font-semibold text-white/90">You</span>
                                 ) : (
                                     <>
-                                        <div className="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center">
-                                            <span className="text-[10px] font-bold text-blue-600">AI</span>
+                                        <div className="w-5 h-5 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+                                            <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400">AI</span>
                                         </div>
                                         <span className="text-xs font-semibold text-primary">Support Agent</span>
                                     </>
                                 )}
-                                <span className={`text-[10px] ${isUser ? "text-white/70" : "text-gray-400"}`}>
+                                <span className={`text-[10px] ${isUser ? "text-white/70" : "text-text-muted"}`}>
                                     {msg.timestamp}
                                 </span>
                             </div>

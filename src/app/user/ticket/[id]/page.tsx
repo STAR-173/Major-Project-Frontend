@@ -107,23 +107,23 @@ export default function TicketDetailScreen({ params }: TicketDetailProps) {
             <div className="mb-6 flex-none">
                 <Link
                     href="/user"
-                    className="inline-flex items-center text-secondary hover:text-primary transition-colors mb-4"
+                    className="inline-flex items-center text-text-muted hover:text-primary transition-colors mb-4"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back to Tickets
                 </Link>
                 <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold font-heading flex items-center gap-2">
+                        <h1 className="text-2xl font-bold font-heading flex items-center gap-2 text-text">
                             <MessageCircle className="w-6 h-6 text-cta" />
                             {currentTicket.title}
                         </h1>
-                        <div className="flex items-center text-sm text-secondary mt-1 space-x-3">
+                        <div className="flex items-center text-sm text-text-muted mt-1 space-x-3">
                             <span>#{currentTicket.id}</span>
                             <span className={`px-2 py-0.5 rounded-full text-xs font-medium 
-                ${currentTicket.status === 'RESOLVED' ? 'bg-green-100 text-green-800' :
-                                    currentTicket.status === 'AI_PROCESSING' ? 'bg-blue-100 text-blue-800' :
-                                        'bg-yellow-100 text-yellow-800'}`}>
+                ${currentTicket.status === 'RESOLVED' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
+                                    currentTicket.status === 'AI_PROCESSING' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' :
+                                        'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'}`}>
                                 {currentTicket.status}
                             </span>
                         </div>
@@ -132,7 +132,7 @@ export default function TicketDetailScreen({ params }: TicketDetailProps) {
             </div>
 
             {/* Chat Container */}
-            <div className="flex-1 bg-white rounded-t-xl shadow-lg border border-gray-100 flex flex-col overflow-hidden">
+            <div className="flex-1 bg-surface rounded-t-xl shadow-card border border-border flex flex-col overflow-hidden">
                 {/* Messages */}
                 <MessageList messages={currentTicket.messages} />
 
@@ -146,7 +146,7 @@ export default function TicketDetailScreen({ params }: TicketDetailProps) {
 
                 {/* Feedback Actions */}
                 {currentTicket.status === "WAITING_USER" && (
-                    <div className="p-4 bg-gray-50/50">
+                    <div className="p-4 bg-background/50">
                         <FeedbackActions onResolve={handleResolve} onReopen={handleReopen} />
                     </div>
                 )}
