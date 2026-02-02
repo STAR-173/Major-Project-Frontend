@@ -1,8 +1,6 @@
 import { create } from "zustand";
 import { TicketDetail, ChatMessage, SystemStats } from "@/lib/api";
 
-// Re-export basic Ticket type for compatibility if needed, 
-// but we mainly use TicketDetail for the full view
 export interface Ticket {
     id: string;
     title: string;
@@ -11,49 +9,84 @@ export interface Ticket {
     date?: string;
 }
 
+export interface UserProfile {
+    id: string;
+    name: string;
+    role: "employee" | "netops";
+}
+
 interface AppState {
-    userRole: "guest" | "employee" | "admin";
-    isLoading: boolean;
+    // A. App State
+    currentRole: null | "employee" | "netops";
+    currentScreen: string;
+    currentModal: null | "ticket-detail" | "success" | "confirmation";
+    globalLoading: boolean;
+
+    // B. User State
+    currentUser: UserProfile | null;
     tickets: Ticket[];
     currentTicket: TicketDetail | null;
+    // chatMessages included in currentTicket.messages
 
-    setUserRole: (role: "guest" | "employee" | "admin") => void;
-    setLoading: (loading: boolean) => void;
+    // C. Admin State
+    stats: SystemStats | null;
+    activeTickets: Ticket[];
+    systemMode: "MONITOR" | "ADVICE" | "AUTO";
+    selectedTicket: string | null; // ID of selected ticket for admin
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    logs: any[];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    rawPayload: any | null;
+
+    // Actions
+    setRole: (role: "employee" | "netops" | null) => void;
+    setScreen: (screen: string) => void;
+    setModal: (modal: AppState["currentModal"]) => void;
+    setGlobalLoading: (loading: boolean) => void;
+
+    setCurrentUser: (user: UserProfile | null) => void;
     setTickets: (tickets: Ticket[]) => void;
     setCurrentTicket: (ticket: TicketDetail | null) => void;
     addMessage: (message: ChatMessage) => void;
     updateTicketStatus: (status: TicketDetail["status"]) => void;
 
-    // Admin Slices
-    stats: SystemStats | null;
-    activeTickets: Ticket[];
-    systemMode: "MONITOR" | "ADVICE" | "AUTO";
-
     setStats: (stats: SystemStats | null) => void;
     setActiveTickets: (tickets: Ticket[]) => void;
     setSystemMode: (mode: "MONITOR" | "ADVICE" | "AUTO") => void;
+    setSelectedTicket: (id: string | null) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    setLogs: (logs: any[]) => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    setRawPayload: (payload: any) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
-    userRole: "guest",
-    isLoading: false,
+    // Initial State
+    currentRole: null,
+    currentScreen: "home",
+    currentModal: null,
+    globalLoading: false,
+
+    currentUser: null,
     tickets: [],
     currentTicket: null,
 
-    // Admin Initial State
     stats: null,
     activeTickets: [],
     systemMode: "MONITOR",
+    selectedTicket: null,
+    logs: [],
+    rawPayload: null,
 
-    setUserRole: (role) => set({ userRole: role }),
-    setLoading: (loading) => set({ isLoading: loading }),
+    // Actions
+    setRole: (role) => set({ currentRole: role }),
+    setScreen: (screen) => set({ currentScreen: screen }),
+    setModal: (modal) => set({ currentModal: modal }),
+    setGlobalLoading: (loading) => set({ globalLoading: loading }),
+
+    setCurrentUser: (user) => set({ currentUser: user }),
     setTickets: (tickets) => set({ tickets }),
     setCurrentTicket: (ticket) => set({ currentTicket: ticket }),
-
-    // Admin Actions
-    setStats: (stats) => set({ stats }),
-    setActiveTickets: (activeTickets) => set({ activeTickets }),
-    setSystemMode: (systemMode) => set({ systemMode }),
 
     addMessage: (message) => set((state) => ({
         currentTicket: state.currentTicket ? {
@@ -67,5 +100,13 @@ export const useAppStore = create<AppState>((set) => ({
             ...state.currentTicket,
             status
         } : null
-    }))
+    })),
+
+    setStats: (stats) => set({ stats }),
+    setActiveTickets: (activeTickets) => set({ activeTickets }),
+    setSystemMode: (systemMode) => set({ systemMode }),
+    setSelectedTicket: (id) => set({ selectedTicket: id }),
+    setLogs: (logs) => set({ logs }),
+    setRawPayload: (payload) => set({ rawPayload: payload })
 }));
+

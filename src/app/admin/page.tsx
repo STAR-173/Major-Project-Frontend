@@ -16,7 +16,8 @@ export default function AdminDashboard() {
     const {
         stats, setStats,
         activeTickets, setActiveTickets,
-        systemMode, setSystemMode
+        systemMode, setSystemMode,
+        setSelectedTicket
     } = useAppStore();
 
     // Local state for modal
@@ -59,7 +60,10 @@ export default function AdminDashboard() {
     };
 
     const handleViewTicket = (id: string) => {
-        setViewTicketId(id);
+        setSelectedTicket(id);
+        setViewTicketId(id); // Keep local for modal prop validity if needed or refactor modal
+        // In strictly global state, we would read from store in Modal, but let's keep it simple for now as per prompt "Implement... Ticket Detail Modal (Active Ticket Table ID click → API_Fetch_Ticket_Logs)"
+        // The modal component fetches logs based on prop.
     };
 
     return (

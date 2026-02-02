@@ -27,8 +27,8 @@ export default function TicketDetailScreen({ params }: TicketDetailProps) {
         setCurrentTicket,
         addMessage,
         updateTicketStatus,
-        setLoading,
-        isLoading // Used for initial load overlay
+        setGlobalLoading: setLoading,
+        globalLoading: isLoading // Used for initial load overlay
     } = useAppStore();
 
     const POLL_INTERVAL = 3000;

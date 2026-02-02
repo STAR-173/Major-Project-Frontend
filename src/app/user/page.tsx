@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useAppStore, Ticket } from "@/state/store";
 import { MockService } from "@/lib/api";
 import TicketList from "@/components/TicketList";
@@ -9,7 +10,8 @@ import LoadingOverlay from "@/components/LoadingOverlay";
 import { Plus } from "lucide-react";
 
 export default function UserPage() {
-    const { tickets, setTickets, isLoading, setLoading } = useAppStore();
+    const router = useRouter();
+    const { tickets, setTickets, globalLoading: isLoading, setGlobalLoading: setLoading } = useAppStore();
 
     useEffect(() => {
         // In a real app, userId would come from auth context
@@ -30,13 +32,11 @@ export default function UserPage() {
     }, [setLoading, setTickets]);
 
     const handleReportIssue = () => {
-        // Navigate to new ticket form (implementation future step)
-        console.log("Navigate to New Ticket Form");
+        router.push("/user/new");
     };
 
     const handleTicketClick = (id: string) => {
-        // Navigate to ticket detail (implementation future step)
-        console.log("Navigate to Ticket:", id);
+        router.push(`/user/ticket/${id}`);
     };
 
     return (
