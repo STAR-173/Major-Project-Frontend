@@ -67,28 +67,26 @@ export default function AdminDashboard() {
     };
 
     return (
-        <div className="min-h-screen">
-            {/* Header moved to AdminLayout via AdminNav */}
-
+        <div className="h-full flex flex-col overflow-hidden">
             {/* Grid Layout */}
-            <div className="space-y-6 max-w-[1600px] mx-auto">
+            <div className="flex flex-col gap-6 max-w-[1600px] mx-auto w-full h-full overflow-hidden">
                 {/* Top Row: Stats */}
                 <LiveStats stats={stats} />
 
                 {/* Main Content */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[600px]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-0">
                     {/* Main Column: Ticket Table (8 cols) */}
-                    <div className="lg:col-span-8 h-full">
+                    <div className="lg:col-span-8 min-h-0">
                         <ActiveTicketTable tickets={activeTickets} onView={handleViewTicket} />
                     </div>
 
                     {/* Side Column: Controls (4 cols) */}
-                    <div className="lg:col-span-4 flex flex-col gap-6">
+                    <div className="lg:col-span-4 flex flex-col gap-6 min-h-0 overflow-auto">
                         <AutonomyToggle currentMode={systemMode} onChange={handleModeChange} />
                         <ResetSystem onReset={handleReset} />
 
                         {/* Context Widget */}
-                        <div className="flex-1 bg-[var(--terminal-bg)] border border-[var(--terminal-border)] rounded-xl p-6 text-sm text-[var(--terminal-text-muted)] transition-colors duration-300">
+                        <div className="flex-1 bg-[var(--terminal-bg)] border border-[var(--terminal-border)] rounded-xl p-6 text-sm text-[var(--terminal-text-muted)] transition-colors duration-300 min-h-[150px]">
                             <h3 className="text-text font-semibold mb-2">System Logs</h3>
                             <div className="font-mono space-y-1 opacity-70">
                                 <p>&gt; Initializing Neural Net...</p>

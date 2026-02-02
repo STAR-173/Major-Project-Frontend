@@ -28,18 +28,20 @@ export default function AdminLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <div className={`${firaCode.variable} ${firaSans.variable} admin-console-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white`}>
+        <div className={`${firaCode.variable} ${firaSans.variable} admin-console-theme h-screen overflow-hidden bg-background text-text font-body selection:bg-cta selection:text-white`}>
             <TopBar
                 variant="admin"
                 showBackLink
                 statusIndicator={<AdminStatusIndicator />}
             />
             <div
-                className="w-full h-full p-6 md:p-8"
-                style={{ paddingTop: TOP_BAR_HEIGHT + 24 }}
+                className="w-full flex flex-col px-6 md:px-8 pb-6 md:pb-8 overflow-hidden"
+                style={{ height: `calc(100vh - ${TOP_BAR_HEIGHT}px)`, paddingTop: 24 }}
             >
                 <AdminNav />
-                {children}
+                <div className="flex-1 overflow-hidden">
+                    {children}
+                </div>
             </div>
         </div>
     );

@@ -199,13 +199,20 @@ html {
   background-color: var(--color-background-primary);
   transition: background-color 300ms ease, color 300ms ease;
   color-scheme: light dark;
+  height: 100%;
 }
 
 body {
-  min-height: 100vh;
+  height: 100%;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Prevent body scroll when admin layout handles its own scrolling */
+body:has(.admin-console-theme) {
+  overflow: hidden;
 }
 
 h1,
