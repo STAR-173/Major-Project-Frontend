@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fira_Code, Fira_Sans } from "next/font/google";
-import ThemeToggle from "@/components/ThemeToggle";
+import TopBar from "@/components/TopBar";
+import { TOP_BAR_HEIGHT } from "@/app/theme-script";
 
 const firaCode = Fira_Code({
     subsets: ["latin"],
@@ -25,14 +26,12 @@ export default function UserLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <div className={`${firaCode.variable} ${firaSans.variable} user-portal-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white relative`}>
-            {/*
-                User Portal Scoped Design Tokens
-                Managed via .user-portal-theme class in globals.css
-            */}
-            {/* Theme Toggle - Fixed position in top right corner */}
-            <ThemeToggle className="fixed top-4 right-4 md:top-6 md:right-6 z-50" />
-            <div className="max-w-[1200px] mx-auto p-4 md:p-8">
+        <div className={`${firaCode.variable} ${firaSans.variable} user-portal-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white`}>
+            <TopBar variant="user" showBackLink />
+            <div
+                className="max-w-[1200px] mx-auto p-4 md:p-8"
+                style={{ paddingTop: TOP_BAR_HEIGHT + 16 }}
+            >
                 {children}
             </div>
         </div>

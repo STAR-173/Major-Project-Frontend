@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Book, ArrowLeft } from "lucide-react";
+import { Monitor, Book } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,31 +14,6 @@ export default function AdminNav() {
 
     return (
         <div className="mb-8">
-            {/* Top Bar */}
-            <div className="flex items-center justify-between mb-6">
-                <div>
-                    <Link
-                        href="/"
-                        className="inline-flex items-center text-text-muted hover:text-text transition-colors mb-2 text-sm"
-                    >
-                        <ArrowLeft className="w-4 h-4 mr-2" />
-                        Back to Role Selection
-                    </Link>
-                    <div className="flex items-center gap-3">
-                        <div className="p-2 bg-cta/10 rounded-lg">
-                            <Monitor className="w-8 h-8 text-cta" />
-                        </div>
-                        <h1 className="text-3xl font-bold text-text">
-                            NetOps Console
-                        </h1>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2 mr-14">
-                    <span className="w-2 h-2 bg-[var(--status-success-icon)] rounded-full animate-pulse" />
-                    <span className="text-sm text-[var(--status-success-text)] font-mono">System Online</span>
-                </div>
-            </div>
-
             {/* Tabs */}
             <div className="border-b border-border flex space-x-6">
                 {tabs.map((tab) => {

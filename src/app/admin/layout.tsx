@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Fira_Code, Fira_Sans } from "next/font/google";
 import AdminNav from "@/components/Admin/AdminNav";
-import ThemeToggle from "@/components/ThemeToggle";
+import TopBar from "@/components/TopBar";
+import { TOP_BAR_HEIGHT } from "@/app/theme-script";
+import AdminStatusIndicator from "@/components/Admin/AdminStatusIndicator";
 
 const firaCode = Fira_Code({
     subsets: ["latin"],
@@ -26,14 +28,16 @@ export default function AdminLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <div className={`${firaCode.variable} ${firaSans.variable} admin-console-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white relative`}>
-            {/*
-                Admin Console Scoped Design Tokens
-                Managed via .admin-console-theme class in globals.css
-            */}
-            {/* Theme Toggle - Fixed position in top right corner */}
-            <ThemeToggle className="fixed top-6 right-6 z-50" />
-            <div className="w-full h-full p-6 md:p-8">
+        <div className={`${firaCode.variable} ${firaSans.variable} admin-console-theme min-h-screen bg-background text-text font-body selection:bg-cta selection:text-white`}>
+            <TopBar
+                variant="admin"
+                showBackLink
+                statusIndicator={<AdminStatusIndicator />}
+            />
+            <div
+                className="w-full h-full p-6 md:p-8"
+                style={{ paddingTop: TOP_BAR_HEIGHT + 24 }}
+            >
                 <AdminNav />
                 {children}
             </div>
