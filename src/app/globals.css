@@ -1,27 +1,114 @@
+/* Google Fonts: Lexend + Source Sans 3 (from MASTER.md) */
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* CSS Variables for design system (Soft UI Evolution) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colors from MASTER.md */
+  --color-primary: #2563EB;
+  --color-secondary: #3B82F6;
+  --color-cta: #F97316;
+  --color-background: #F8FAFC;
+  --color-text: #1E293B;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-muted: #64748B;
+  --color-success: #22C55E;
+  --color-warning: #EAB308;
+  --color-error: #EF4444;
+  
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  
+  /* Shadow depths (Soft UI) */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+  
+  /* Transitions */
+  --transition-fast: 150ms;
+  --transition-normal: 200ms;
+  --transition-slow: 300ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base styles */
+html {
+  font-family: "Source Sans 3", sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Typography base */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Lexend", sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Focus states for a11y */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Component base classes from MASTER.md */
+@layer components {
+  /* Primary Button */
+  .btn-primary {
+    @apply bg-cta text-white px-6 py-3 rounded-soft font-semibold
+           transition-all duration-normal cursor-pointer
+           hover:opacity-90 hover:-translate-y-0.5
+           focus-visible:outline-2 focus-visible:outline-primary;
+  }
+  
+  /* Secondary Button */
+  .btn-secondary {
+    @apply bg-transparent text-primary border-2 border-primary
+           px-6 py-3 rounded-soft font-semibold
+           transition-all duration-normal cursor-pointer
+           hover:bg-primary hover:text-white;
+  }
+  
+  /* Card component */
+  .card {
+    @apply bg-surface rounded-card p-lg shadow-md
+           transition-all duration-normal cursor-pointer
+           hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  /* Input component */
+  .input {
+    @apply px-4 py-3 border border-border rounded-soft text-base
+           transition-colors duration-normal
+           focus:border-primary focus:outline-none
+           focus:ring-2 focus:ring-primary/20;
   }
 }
