@@ -38,6 +38,13 @@ export interface TicketDetail {
     messages: ChatMessage[];
 }
 
+export interface SystemStats {
+    activeTickets: number;
+    avgResponseTime: string;
+    aiResolutionRate: string;
+    systemHealth: string;
+}
+
 // Mock Data
 const MOCK_TICKETS = [
     { id: "T-101", title: "Slow Internet", status: "WAITING_USER", priority: "High" },
@@ -118,6 +125,28 @@ export const MockService = {
     fetchStats: async () => {
         await delay(600);
         console.log("[Mock] Fetching system stats");
+        // Update stats based on active tickets
         return { data: MOCK_STATS };
     },
+
+    fetchActiveTickets: async () => {
+        // Return only non-resolved tickets for the table
+        // Randomly shuffle to look dynamic
+        await delay(400);
+        return {
+            data: MOCK_TICKETS.filter(t => t.status !== "RESOLVED")
+        };
+    },
+
+    setSystemMode: async (mode: "MONITOR" | "ADVICE" | "AUTO") => {
+        await delay(800);
+        console.log(`[Mock] System mode set to: ${mode}`);
+        return { data: { mode } };
+    },
+
+    resetSystem: async () => {
+        await delay(1500);
+        console.log("[Mock] System Reset");
+        return { success: true };
+    }
 };
