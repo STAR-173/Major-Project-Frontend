@@ -35,12 +35,14 @@ export default function ChatInput({ isLocked, onSend }: ChatInputProps) {
                         value={text}
                         onChange={(e) => setText(e.target.value)}
                         placeholder="Type your message..."
+                        aria-label="Message input"
                         className="flex-1 input bg-gray-50 focus:bg-white transition-colors"
                         disabled={sending}
                     />
                     <button
                         type="submit"
                         disabled={!text.trim() || sending}
+                        aria-label="Send message"
                         className="btn-primary w-12 flex items-center justify-center p-0 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {sending ? (
