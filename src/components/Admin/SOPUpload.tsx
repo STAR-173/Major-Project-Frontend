@@ -60,12 +60,12 @@ export default function SOPUpload() {
     };
 
     return (
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 max-w-2xl mx-auto mt-8">
+        <div className="bg-surface border border-border rounded-xl p-8 max-w-2xl mx-auto mt-8 shadow-soft">
             {loading && <AdminLoadingOverlay />}
 
             <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold text-white mb-2">Knowledge Base Injection</h2>
-                <p className="text-gray-400">Upload Standard Operating Procedures (SOPs) for the AI.</p>
+                <h2 className="text-2xl font-bold text-text mb-2">Knowledge Base Injection</h2>
+                <p className="text-text-muted">Upload Standard Operating Procedures (SOPs) for the AI.</p>
             </div>
 
             {!file ? (
@@ -73,11 +73,11 @@ export default function SOPUpload() {
                     onDragOver={handleDragOver}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-gray-700 hover:border-blue-500 hover:bg-gray-800/30 rounded-xl p-12 flex flex-col items-center cursor-pointer transition-all group"
+                    className="border-2 border-dashed border-border hover:border-blue-500 hover:bg-primary/5 rounded-xl p-12 flex flex-col items-center cursor-pointer transition-all group"
                 >
-                    <UploadCloud className="w-16 h-16 text-gray-600 group-hover:text-blue-400 mb-4 transition-colors" />
-                    <p className="text-lg text-gray-300 font-medium">Click or drag PDF here</p>
-                    <p className="text-sm text-gray-500 mt-2">Max 10MB • .pdf only</p>
+                    <UploadCloud className="w-16 h-16 text-text-muted group-hover:text-blue-500 mb-4 transition-colors" />
+                    <p className="text-lg text-text font-medium">Click or drag PDF here</p>
+                    <p className="text-sm text-text-muted mt-2">Max 10MB • .pdf only</p>
                     <input
                         type="file"
                         ref={fileInputRef}
@@ -87,20 +87,20 @@ export default function SOPUpload() {
                     />
                 </div>
             ) : (
-                <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <div className="bg-background rounded-lg p-6 border border-border">
                     <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center gap-3">
                             <div className="p-3 bg-red-500/10 rounded-lg">
-                                <FileText className="w-8 h-8 text-red-400" />
+                                <FileText className="w-8 h-8 text-red-500" />
                             </div>
                             <div>
-                                <p className="text-white font-medium">{file.name}</p>
-                                <p className="text-sm text-gray-400">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                                <p className="text-text font-medium">{file.name}</p>
+                                <p className="text-sm text-text-muted">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                             </div>
                         </div>
                         <button
                             onClick={() => setFile(null)}
-                            className="p-2 hover:bg-gray-700 rounded-lg text-gray-400 hover:text-red-400 transition-colors"
+                            className="p-2 hover:bg-border rounded-lg text-text-muted hover:text-red-500 transition-colors"
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -109,7 +109,7 @@ export default function SOPUpload() {
                     <div className="flex justify-end">
                         <button
                             onClick={handleUpload}
-                            className="btn-primary bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-lg font-semibold flex items-center gap-2"
+                            className="btn-primary bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-lg font-semibold flex items-center gap-2 shadow-lg shadow-blue-900/20"
                         >
                             <UploadCloud className="w-4 h-4" />
                             Ingest Document

@@ -74,9 +74,9 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
     return (
         <>
             <Modal isOpen={!!ticketId} onClose={onClose}>
-                <div className="h-[80vh] flex flex-col bg-background text-text">
+                <div className="h-[80vh] flex flex-col bg-surface text-text">
                     {/* Box Header */}
-                    <div className="p-6 border-b border-border bg-black/5 dark:bg-white/5 flex justify-between items-center">
+                    <div className="p-6 border-b border-border bg-background/50 flex justify-between items-center">
                         <div>
                             <div className="flex items-center gap-2 mb-1">
                                 <Maximize className="w-4 h-4 text-primary" />
@@ -88,14 +88,14 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
                         <div className="flex gap-3 pr-12"> {/* pr-12 for close button space */}
                             <button
                                 onClick={() => setConfirmAction("ESCALATE")}
-                                className="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all text-sm font-semibold border border-red-500/20"
+                                className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 border-red-200 dark:bg-red-900/10 dark:text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all text-sm font-semibold border dark:border-red-500/20"
                             >
                                 <AlertTriangle className="w-4 h-4" />
                                 Force Stop
                             </button>
                             <button
                                 onClick={() => setConfirmAction("ROLLBACK")}
-                                className="flex items-center gap-2 px-4 py-2 bg-orange-500/10 text-orange-500 hover:bg-orange-500 hover:text-white rounded-lg transition-all text-sm font-semibold border border-orange-500/20"
+                                className="flex items-center gap-2 px-4 py-2 bg-orange-50 text-orange-600 border-orange-200 dark:bg-orange-900/10 dark:text-orange-500 hover:bg-orange-500 hover:text-white rounded-lg transition-all text-sm font-semibold border dark:border-orange-500/20"
                             >
                                 <Rewind className="w-4 h-4" />
                                 Rollback
@@ -106,10 +106,10 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
                     {/* Body */}
                     <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
                         {/* Left: Terminal */}
-                        <div className="p-6 border-r border-border bg-black/5 dark:bg-black/20">
+                        <div className="p-6 border-r border-border bg-background/30">
                             <h3 className="text-sm font-semibold text-text-muted mb-4">Neural Decision Chain</h3>
                             {fetching ? (
-                                <div className="h-64 animate-pulse bg-surface rounded-lg" />
+                                <div className="h-64 animate-pulse bg-background rounded-lg" />
                             ) : (
                                 <div className="h-full max-h-[500px]">
                                     <ThoughtChainTerminal logs={logs} />
@@ -121,9 +121,9 @@ export default function TicketDetailModal({ ticketId, onClose }: TicketDetailMod
                         <div className="p-6 overflow-y-auto bg-transparent">
                             <h3 className="text-sm font-semibold text-text-muted mb-4">Raw Payload DNA</h3>
                             {fetching ? (
-                                <div className="h-64 animate-pulse bg-surface rounded-lg" />
+                                <div className="h-64 animate-pulse bg-background rounded-lg" />
                             ) : (
-                                <div className="p-4 bg-slate-950 rounded-lg border border-slate-800">
+                                <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 shadow-inner">
                                     <RawJsonViewer data={payload} />
                                 </div>
                             )}

@@ -15,13 +15,13 @@ export default function AutonomyToggle({ currentMode, onChange }: AutonomyToggle
     ];
 
     return (
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div className="bg-surface border border-border rounded-xl p-6 shadow-soft transition-colors duration-300">
             <div className="flex items-center gap-2 mb-4">
-                <Hexagon className="w-5 h-5 text-orange-500 fill-orange-500/20" />
-                <h3 className="text-lg font-semibold text-white">Autonomy Level</h3>
+                <Hexagon className="w-5 h-5 text-cta fill-cta/20" />
+                <h3 className="text-lg font-semibold text-text">Autonomy Level</h3>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 bg-gray-950 p-1 rounded-lg border border-gray-800">
+            <div className="grid grid-cols-3 gap-2 bg-background p-1 rounded-lg border border-border">
                 {modes.map((mode) => {
                     const isActive = currentMode === mode.id;
                     return (
@@ -30,15 +30,15 @@ export default function AutonomyToggle({ currentMode, onChange }: AutonomyToggle
                             onClick={() => onChange(mode.id)}
                             className={`
                 relative py-2 px-3 rounded-md text-sm font-medium transition-all duration-200
-                ${isActive ? "text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}
+                ${isActive ? "text-white shadow-lg" : "text-text-muted hover:text-text"}
               `}
                         >
                             {isActive && (
                                 <div className={`
                    absolute inset-0 rounded-md bg-gradient-to-br opacity-100 -z-10
                    ${mode.id === 'AUTO' ? 'from-purple-600 to-blue-600' :
-                                        mode.id === 'ADVICE' ? 'from-amber-600 to-orange-600' :
-                                            'from-gray-700 to-gray-600'}
+                                        mode.id === 'ADVICE' ? 'from-amber-500 to-orange-600' :
+                                            'from-slate-700 to-slate-600'}
                 `} />
                             )}
                             <span className="block mb-0.5">{mode.label}</span>
@@ -46,7 +46,7 @@ export default function AutonomyToggle({ currentMode, onChange }: AutonomyToggle
                     );
                 })}
             </div>
-            <p className="text-xs text-center text-gray-500 mt-3 font-mono">
+            <p className="text-xs text-center text-text-muted mt-3 font-mono">
                 Active: {modes.find(m => m.id === currentMode)?.desc}
             </p>
         </div>
